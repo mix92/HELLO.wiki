@@ -11,4 +11,28 @@ dans le cadre de cette mission 1, il nous est demandé de proposer une architect
 A priori il y a trois noms de domaines à gérer : www.wt13.ephec-ti.be, b2b.wt13.ephec-ti.be et intranet.wt13.ephec-ti.be. 
 Pour la partie Intranet, un pc est supposé avoir accès à l’Intranet, mais également à l’Internet.
 
+                                              GÉNÉRALITÉS
+dans le cadre de ce projet, il nous est fournit un serveur de présentation VPS (OVH) dans lequel docker était installé;
+pour ce faire , nous avons sécurisé l’accès au vps par l’authentiﬁcation par clé (SSH)
+
+                                         configuration
+toute les configurations suivi des commentaires sont sur la partie CODE du repositorie 
+
+                                            PARTIE DNS
+pour ce qui est du Name serveur, 
+- nous avons lancer un conteneur bind sur le port 53 
+- créer un fichier de zone db.wt13.ephec-ti.be    /bind/bind/etc/db.wt13.ephec-ti.be contenant les RR de type (NS) et (A)
+- créer une zone dans named.conf.locale ou nous avons introduit notre fichier de zone.
+pour ce qui est du ??????????????????????????????,
+
+                                         PARTIE WEB
+pour le déploiement des services web nous avons trouver mieux de lancer 4 conteneurs
+-un conteneur nginx pour le site statique  www.wt13.ephec-ti.be fournissant une page HTML port 80
+-un conteneur nginx pour le site dynamique  b2b.wt13.ephec-ti.be fournissant une page php port 
+un conteneur nginx pour le site intranet  intranet.wt13.ephec-ti.be fournissant une page HTML port 80 
+un conteneur mysql pour en lien avec le site b2b.wt13.ephec-ti.be fournissant une base de donnée avec une table
+
+
+
+
   
