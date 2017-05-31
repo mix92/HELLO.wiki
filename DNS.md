@@ -7,7 +7,7 @@ https://github.com/mix92/HELLO/tree/master/DOSDNS
 il s'agit du fichier de zone, db.wt13.ephec-ti.be
 les fichiers de config de bind named.conf, named.conf.local, et named.conf.option
 
-##Installation:
+****Installation:
 la commande suivante vous permet de lancer le conteneur donc le nom est bind2 sous une image resystit/bind9:latest sur le port 53 tournant aussi bien sur UDP que TCP et donc utilisant un système de volume
 docker run --name bind2 -p 53:53 -p 53:53/udp --volume=/bind/bind/etc/:/etc/bind/ resystit/bind9:latest
 une fois ceci fait, avec la commande  named-checkzone wt13.ephec-ti.be. db.wt13.ephec-ti.be
