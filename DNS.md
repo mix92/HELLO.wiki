@@ -1,5 +1,6 @@
 # description
 Le service DNS (Domain Name Service) est un service TCP/IP permettant la la traduction des adresse IP en nom de domaine. Ainsi avec l'IP 79.137.38.240, on aura par exemple le nom WWW.WT13.ephec-ti.be
+# les fichiers de configurations 
 
 une fois connecte sur votre espace de travail, créer un répertoire
 mkdir /bind/bind/etc
