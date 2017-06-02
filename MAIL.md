@@ -1,12 +1,12 @@
 # présentation de la mission 2  le MAIL
 
-Créer un dossier par exemple mail qui contiendra toutes les fichiers de config mail, puis créez dans ce dossier 2 nouveaux fichiers : "Docker file" et "start.sh". en suite  Créer 2 dossiers : "postfix" et "dovecot". Dans le dossier postfix, creer 3 fichiers : "aliases", "main.cf" et "master.cf". Dans le dossier dovecot, creer 1 fichier : dovecot.conf. Copier-coller s'y le contenu de ses fichiers se trouvant ici https://github.com/mix92/HELLO/tree/master/Mail.
+Créer un dossier par exemple mail qui contiendra toutes les fichiers de config mail, puis créez dans ce dossier 2 nouveaux fichiers : "Docker file" et "start.sh". en suite  Créer 2 dossiers : "postfix" et "dovecot". Dans le dossier postfix, creer 3 fichiers : "aliases", "main.cf" et "master.cf". Dans le dossier dovecot, creer 6 fichier dont: "dovecot.conf", "10-auth.conf", "10-mail.conf","10-master.conf","10-ssl.conf" et "20-pop3.conf". Copier-coller s'y le contenu de ses fichiers se trouvant ici https://github.com/mix92/HELLO/tree/master/Mail.
 
 il nous suffit maintenant dans le Shell, de faire la commande suivante pour créer l'image
- docker build -t mail2 .
+ docker build -t wt13/mail .
 
 et ensuite construire le conteneur grâce à la commande:
- docker run -d -p 25:25 -p 143:143 -p 110:110  mail2
+ docker run -d -p 25:25 -p 993:993 -p 995:995  wt13/mail
 
 Le conteneur mail est maintenant lancé et vous pouvez à présent envoyer et recevoir des mails.
 
